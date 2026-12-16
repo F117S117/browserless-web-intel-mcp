@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "browserless-web-intel-local": {
+      "command": "node",
+      "args": ["/path/to/browserless-web-intel-mcp/src/server.mjs"],
+      "env": {
+        "RAPIDAPI_KEY": "YOUR_RAPIDAPI_KEY",
+        "RAPIDAPI_HOST": "YOUR_RAPIDAPI_HOST",
+        "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
+      }
+    },
+    "apify-hosted-7-tool-suite": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://mcp.apify.com/?actors=peaty_sincerity_7cq/b2b-website-enricher-mcp,peaty_sincerity_7cq/ai-seo-llms-txt-auditor-mcp,peaty_sincerity_7cq/saas-pricing-monitor-mcp,peaty_sincerity_7cq/shopify-store-intel-mcp,peaty_sincerity_7cq/github-oss-intel-mcp,peaty_sincerity_7cq/domain-email-security-auditor-mcp,peaty_sincerity_7cq/app-store-aso-intel-mcp",
+        "--header",
+        "Authorization: Bearer YOUR_APIFY_TOKEN"
+      ]
+    }
+  }
+}
