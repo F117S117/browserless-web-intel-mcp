@@ -1,0 +1,49 @@
+{
+  "name": "Daily SaaS Pricing Change Monitor (Deterministic pricing_hash)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "hours", "hoursInterval": 24 }]
+        }
+      },
+      "id": "schedule-trigger-1",
+      "name": "Daily Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://{{$env.RAPIDAPI_HOST}}/v1/saas-pricing",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "url", "value": "https://linear.app/pricing" }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "x-rapidapi-key", "value": "={{$env.RAPIDAPI_KEY}}" },
+            { "name": "x-rapidapi-host", "value": "={{$env.RAPIDAPI_HOST}}" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "rapidapi-pricing-2",
+      "name": "Fetch SaaS Pricing & pricing_hash",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    }
+  ],
+  "connections": {
+    "Daily Schedule Trigger": {
+      "main": [[{ "node": "Fetch SaaS Pricing & pricing_hash", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}
