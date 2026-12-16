@@ -1,0 +1,41 @@
+{
+  "name": "browserless-web-intel-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP server & n8n workflow kit for browserless B2B website enrichment, AI search (GEO / llms.txt) audits, email deliverability (SPF/DMARC/MX/SSL), Shopify store intel, SaaS pricing monitoring, GitHub OSS health, and App Store ASO.",
+  "type": "module",
+  "main": "src/server.mjs",
+  "bin": {
+    "browserless-web-intel-mcp": "./src/server.mjs"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node test/test_mcp.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "claude-desktop",
+    "cursor",
+    "n8n",
+    "n8n-workflow",
+    "apify",
+    "rapidapi",
+    "ai-agents",
+    "geo-seo",
+    "llms-txt",
+    "b2b-lead-enrichment",
+    "shopify",
+    "saas-pricing",
+    "email-deliverability"
+  ],
+  "author": "Yuan Dev Labs",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/F117S117/browserless-web-intel-mcp.git"
+  }
+}
