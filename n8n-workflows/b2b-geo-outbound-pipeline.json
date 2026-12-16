@@ -1,0 +1,53 @@
+{
+  "name": "B2B Lead Enrichment + AI Search (GEO) Outbound Pipeline",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/peaty_sincerity_7cq~ai-seo-llms-txt-auditor-mcp/run-sync-get-dataset-items?token={{$env.APIFY_TOKEN}}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"urls\": [\"https://stripe.com\", \"https://linear.app\"],\n  \"maxConcurrency\": 5,\n  \"includeRecommendations\": true\n}",
+        "options": {}
+      },
+      "id": "geo-audit-2",
+      "name": "1. AI Search (GEO) & llms.txt Audit",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/peaty_sincerity_7cq~b2b-website-enricher-mcp/run-sync-get-dataset-items?token={{$env.APIFY_TOKEN}}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"domains\": [\"{{$json.domain}}\"],\n  \"crawlSubpages\": true,\n  \"maxSubpagesPerDomain\": 3,\n  \"includeAiSummary\": true\n}",
+        "options": {}
+      },
+      "id": "b2b-enrich-3",
+      "name": "2. B2B Contact & Tech Stack Enricher",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [720, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{ "node": "1. AI Search (GEO) & llms.txt Audit", "type": "main", "index": 0 }]]
+    },
+    "1. AI Search (GEO) & llms.txt Audit": {
+      "main": [[{ "node": "2. B2B Contact & Tech Stack Enricher", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}
