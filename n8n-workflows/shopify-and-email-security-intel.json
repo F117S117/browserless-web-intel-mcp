@@ -1,0 +1,76 @@
+{
+  "name": "Shopify Store Tech Stack + Domain Email Deliverability Audit",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://{{$env.RAPIDAPI_HOST}}/v1/shopify-intel",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "url", "value": "https://www.allbirds.com" },
+            { "name": "limit", "value": "30" }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "x-rapidapi-key", "value": "={{$env.RAPIDAPI_KEY}}" },
+            { "name": "x-rapidapi-host", "value": "={{$env.RAPIDAPI_HOST}}" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "shopify-intel-2",
+      "name": "1. Shopify Store Intel",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 220]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://{{$env.RAPIDAPI_HOST}}/v1/email-security",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "domain", "value": "allbirds.com" }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "x-rapidapi-key", "value": "={{$env.RAPIDAPI_KEY}}" },
+            { "name": "x-rapidapi-host", "value": "={{$env.RAPIDAPI_HOST}}" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "email-security-3",
+      "name": "2. Email Deliverability (SPF/DMARC/MX/SSL)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 400]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          { "node": "1. Shopify Store Intel", "type": "main", "index": 0 },
+          { "node": "2. Email Deliverability (SPF/DMARC/MX/SSL)", "type": "main", "index": 0 }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}
